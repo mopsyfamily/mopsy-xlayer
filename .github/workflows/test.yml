@@ -1,0 +1,93 @@
+name: CI
+
+permissions: {}
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# Third-party actions are pinned to commits; the comment gives the tag each commit was resolved from.
+jobs:
+  secrets:
+    # GitHub secret scanning is not available for private repositories on this plan: this is the stand-in.
+    name: Secret scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: No key, env or keystore files in any commit
+        run: |
+          bad=$(git log --all --name-only --format= | sort -u | grep -Ei '(^|/)\.env($|\.)|\.pem$|\.key$|keystore|mnemonic' | grep -v '\.env\.example$' || true)
+          if [ -n "$bad" ]; then echo "::error::Sensitive file names in history:"; echo "$bad"; exit 1; fi
+      - name: No private keys or assigned secrets in tracked files
+        run: |
+          if git grep -nIE -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' -e '(PRIVATE_KEY|SECRET|MNEMONIC|API_KEY)[A-Z_]*[[:space:]]*[=:][[:space:]]*["'"'"']?(0x)?[0-9a-fA-F]{64}' -- . ':!lib' ; then
+            echo "::error::A private key or secret value is committed."; exit 1
+          fi
+
+  contracts:
+    name: Contracts (Foundry, X Layer fork)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1
+
+      - name: Show Forge version
+        run: forge --version
+
+      - name: Run Forge fmt
+        run: forge fmt --check
+
+      - name: Run Forge build
+        run: forge build --sizes
+
+      # The public RPCs are too rate-limited for the fork tests: set this secret to a dedicated X Layer endpoint.
+      - name: Run Forge tests
+        env:
+          RPC_SECRET: ${{ secrets.XLAYER_RPC_URL }}
+        run: |
+          if [ -n "$RPC_SECRET" ]; then export XLAYER_RPC_URL="$RPC_SECRET"; fi
+          forge test
+
+  web:
+    name: Web (lint, types, build, audit)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      # No install scripts: dependencies never run code at install time in CI.
+      - run: npm ci --ignore-scripts
+      - run: npx tsc --noEmit
+      - run: node --test scripts/*.test.mjs
+      - run: npm run lint
+      # The same build Vercel runs (vercel.json), in its pre-launch form: env check, then next build.
+      - run: npm run build:production
+        env:
+          MOPSY_PRELAUNCH: "1"
+      # Any runtime advisory of moderate or higher fails the build (none since Privy was removed).
+      - run: npm audit --omit=dev --audit-level=moderate

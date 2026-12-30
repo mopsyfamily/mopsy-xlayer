@@ -1,0 +1,52 @@
+# Foundry build output
+out/
+cache/
+broadcast/
+
+# Secrets: never commit keys, keystores or env files
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.keystore
+keystore/
+keystores/
+secrets/
+*.secret
+mnemonic*
+.secret*
+
+# Frontend
+node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+*.tsbuildinfo
+.vercel/
+
+# Logs and temp
+*.log
+npm-debug.log*
+.tmp/
+tmp/
+coverage/
+lcov.info
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Local agent settings
+.claude/
+
+# Deployment dry runs and local rehearsals (the mainnet record deployments/196.json is committed)
+deployments/*.plan.json
+deployments/rehearsal-*.json
+
+# Local QA evidence: real-wallet runs, test tokens, QA wallets, transaction hashes, screenshots. Never commit.
+qa-local/
+
