@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://mopsy.family"><b>mopsy.family</b></a>
   &nbsp;·&nbsp;
-  <a href="https://x.com/mopsyfamily">X</a>
+  <a href="https://x.com/usemopsy">X</a>
   &nbsp;·&nbsp;
   <a href="https://t.me/mopsyfamily">Telegram</a>
   &nbsp;·&nbsp;
