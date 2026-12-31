@@ -54,6 +54,12 @@ async function checkCurve(token: Address, supplyTokens: number, poolTokens: numb
   expect(Math.abs(got / want - 1)).toBeLessThan(0.002); // within 0.2%: tick rounding of the spot price only
 }
 
+test("a dust amount shown without decimals is printed, not thrown", () => {
+  expect(fmtNum(0.3, 0)).toBe("0.3");
+  expect(fmtNum(0.000012, 0)).toBe("0.00001");
+  expect(fmtNum(1234.5, 0)).toBe("1,235");
+});
+
 test.describe.serial("launch economics", () => {
   test("pool step: live preview follows presets, custom supply and FDV; 0 OKB in, 0 deposit, 0 market cap", async ({ page: p }) => {
     await start(p, "ECON");

@@ -291,7 +291,8 @@ export function fmtNum(n: number, digits = 4): string {
   if (abs >= 1e9) return `${(n / 1e9).toLocaleString("en-US", { maximumFractionDigits: 2 })}B`;
   if (abs >= 1e6) return `${(n / 1e6).toLocaleString("en-US", { maximumFractionDigits: 2 })}M`;
   if (abs >= 1) return n.toLocaleString("en-US", { maximumFractionDigits: digits });
-  return n.toLocaleString("en-US", { maximumSignificantDigits: digits });
+  // Intl throws below 1 digit, which would take the whole page down for a dust amount shown with digits 0.
+  return n.toLocaleString("en-US", { maximumSignificantDigits: Math.max(1, digits) });
 }
 
 export const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
