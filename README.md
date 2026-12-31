@@ -149,8 +149,18 @@ Details: [docs/V2.md](docs/V2.md).
 
 ## Contracts on X Layer
 
-**Not deployed yet.** The contracts are built and rehearsed on forks of X Layer mainnet. After deployment, their addresses,
-roles and code hashes are recorded in [`deployments/`](deployments), and `script/Verify.s.sol` checks a live
+V2 has been on X Layer mainnet since 2026-12-31; the TokenLocker, V3 and the website are not live yet.
+
+| Contract | Address |
+|---|---|
+| FairLaunchFactory | `0xCb578a03efE1375479D75373a4fd9637dBaBb50B` |
+| FairLaunchHook | `0x3241C0f699de31C4d1537bc9D1d2B57e1b5de0Cc` |
+| ProtocolLPLocker | `0xFA58b110363fAE2fc6632c97C2d5878d97BC8d62` |
+| VestingVault | `0x47Be29D80b28D451cb6ACe3828DF4dB94e9245F6` |
+| ProtocolFeeVault | `0x814E8170dADE0C76a9D47a31EFFe47687Dc5cE6a` |
+| SocialFeeVault | `0x3A6d7F123B7170Aaf8F716d71D733c821fbA9Ef7` |
+
+Addresses, roles and code hashes are recorded in [`deployments/196.json`](deployments/196.json), and `script/Verify.s.sol` checks a live
 deployment's bytecode, wiring and ownership without sending anything. The runbook is
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 

@@ -7,7 +7,7 @@ Please report vulnerabilities privately through GitHub:
 public issue or post details publicly. Include the affected contract or page, the steps to reproduce it, and the
 impact you expect.
 
-In scope: the contracts in [`src/`](src) (not deployed on X Layer yet, see the [README](README.md#contracts-on-x-layer)),
+In scope: the contracts in [`src/`](src) (V2 is deployed on X Layer, see the [README](README.md#contracts-on-x-layer)),
 the mopsy.family app in [`web/`](web), and the payout keeper.
 
 ## Audit status

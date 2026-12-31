@@ -1,6 +1,6 @@
 # MOPSY web
 
-Frontend for MOPSY on X Layer (chain 196). Not live yet: the contracts are not deployed.
+Frontend for MOPSY on X Layer (chain 196). The V2 contracts are deployed; the site is not live yet.
 Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, wagmi 3, viem 2. Wallets: browser wallets only (MetaMask, Rabby, any EIP-6963 wallet; on phones, the wallet app's built-in browser). No accounts.
 
 ## Pages

@@ -1,7 +1,8 @@
 # MOPSY Dual Launch: Direct and Bonding
 
 Status: **Stage 3 of 4.** The curve math (Stage 1), the contracts (Stage 2) and the app (Stage 3) are done and tested on
-an X Layer fork. Nothing is deployed.
+an X Layer fork. The V2 contracts were deployed on 2026-12-31; bonding launches
+stay closed until the Owner Safe sets the first reference.
 
 ## What the creator chooses
 

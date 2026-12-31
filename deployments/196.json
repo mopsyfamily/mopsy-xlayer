@@ -1,0 +1,19 @@
+{
+  "attester": "0xDf15cd889B293cE5c022192d2796AF85c3900F5B",
+  "chainId": 196,
+  "factory": "0xCb578a03efE1375479D75373a4fd9637dBaBb50B",
+  "factoryCodehash": "0x627aad3ca7c2593ecf04b35baf368c35b903bfb3344b0544af80548cb6d040da",
+  "guardian": "0xa7Efe2A8CFB9302c8eC7c01F62E44B47e12a7CEc",
+  "hook": "0x3241C0f699de31C4d1537bc9D1d2B57e1b5de0Cc",
+  "hookCodehash": "0x9abe1696115defc3d697a6c7758fb94745b1f02942b6e57e865489b0ddd72341",
+  "launches": 0,
+  "locker": "0xFA58b110363fAE2fc6632c97C2d5878d97BC8d62",
+  "lpCollector": "0x90ffde0cBE9Fca343a72BF6756F352A7497684b8",
+  "lpRecipient": "0x5E7612eCc24Aca2eefB032A30Ed99dead653Dfcd",
+  "owner": "0x0DD67ED8b8587354B84062f7FeE2280605c0630B",
+  "protocolFeeVault": "0x814E8170dADE0C76a9D47a31EFFe47687Dc5cE6a",
+  "quoteAssetsAsReviewed": true,
+  "socialVault": "0x3A6d7F123B7170Aaf8F716d71D733c821fbA9Ef7",
+  "vault": "0x47Be29D80b28D451cb6ACe3828DF4dB94e9245F6",
+  "verifiedAtBlock": 79938969
+}
