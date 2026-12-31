@@ -1,5 +1,4 @@
-# Dependabot alerts and security fixes are enabled in the repository settings; this file adds weekly
-# version updates, kept small so each PR goes through CI and review.
+# Weekly version updates, kept small so each PR goes through CI and review.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -10,6 +9,16 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Node types follow the Node version the app runs on (package.json engines: 24.x).
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+      # eslint-config-next's plugins do not support ESLint 10 or TypeScript 7 yet (typescript-eslint refuses to load on 7).
+      # Drop these two when they do.
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule:

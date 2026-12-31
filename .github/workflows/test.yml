@@ -2,8 +2,10 @@ name: CI
 
 permissions: {}
 
+# A branch with a pull request is tested by its pull_request run; a second push run would only double the RPC load.
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -16,7 +18,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -36,7 +38,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           submodules: recursive
@@ -53,13 +55,17 @@ jobs:
       - name: Run Forge build
         run: forge build --sizes
 
-      # The public RPCs are too rate-limited for the fork tests: set this secret to a dedicated X Layer endpoint.
+      # Every test forks the same pinned block. One local fork serves them all, so each account and slot is read from the
+      # public RPC once, at a pace it accepts. XLAYER_RPC_URL is optional: a dedicated endpoint makes this faster.
       - name: Run Forge tests
         env:
           RPC_SECRET: ${{ secrets.XLAYER_RPC_URL }}
         run: |
-          if [ -n "$RPC_SECRET" ]; then export XLAYER_RPC_URL="$RPC_SECRET"; fi
-          forge test
+          block=$(sed -nE 's/.*FORK_BLOCK = ([0-9_]+);.*/\1/p' test/Base.t.sol | tr -d _)
+          anvil --port 8545 --fork-url "${RPC_SECRET:-https://xlayer.drpc.org}" --fork-block-number "$block" \
+            --compute-units-per-second 150 --retries 20 --silent &
+          timeout 120 bash -c 'until cast chain-id --rpc-url http://127.0.0.1:8545 2>/dev/null; do sleep 1; done'
+          XLAYER_RPC_URL=http://127.0.0.1:8545 forge test
 
   web:
     name: Web (lint, types, build, audit)
@@ -70,11 +76,11 @@ jobs:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm

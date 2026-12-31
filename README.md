@@ -5,9 +5,9 @@
 <p align="center">
   <a href="https://mopsy.family"><b>mopsy.family</b></a>
   &nbsp;·&nbsp;
-  <a href="https://x.com/mopsyfamily">X</a>
+  <a href="https://x.com/usemopsy">X</a>
   &nbsp;·&nbsp;
-  <a href="https://t.me/mopsyfamily">Telegram</a>
+  <a href="https://t.me/Usemopsy">Telegram</a>
   &nbsp;·&nbsp;
   <a href="#contracts-on-x-layer">Contracts</a>
   &nbsp;·&nbsp;
@@ -163,6 +163,9 @@ V2 has been live on X Layer mainnet (chain 196) since 2026-12-31, and [mopsy.fam
 | ProtocolFeeVault | [`0x814E8170dADE0C76a9D47a31EFFe47687Dc5cE6a`](https://www.oklink.com/xlayer/address/0x814E8170dADE0C76a9D47a31EFFe47687Dc5cE6a) | 79938932 |
 | TokenLocker | [`0x0553779B1A993e20b81d8B1a3360d84D305Ce41F`](https://www.oklink.com/xlayer/address/0x0553779B1A993e20b81d8B1a3360d84D305Ce41F) | 79939088 |
 
+Every contract above is source verified on [Sourcify](https://repo.sourcify.dev/196/0xCb578a03efE1375479D75373a4fd9637dBaBb50B) with an exact match.
+All except FairLaunchFactory are also verified on OKLink, whose verifier returns a server error for that contract.
+
 | Role | Held by |
 |---|---|
 | Owner | Safe multisig [`0x0DD67ED8b8587354B84062f7FeE2280605c0630B`](https://www.oklink.com/xlayer/address/0x0DD67ED8b8587354B84062f7FeE2280605c0630B) |
@@ -232,7 +235,7 @@ forge test                                   # contracts; most suites run on a p
 cd web && npm ci && npm run lint && npm run build
 ```
 
-CI runs the contract suite, the web lint, type check, build and dependency audit, and a secret scan on every push and
+CI runs the contract suite, the web lint, type check, build and dependency audit, and a secret scan on every push to `main` and every
 pull request. Nothing in the test suites broadcasts a transaction.
 
 ## Security

@@ -46,6 +46,13 @@ browser, so restrict its key to the site's origin at the provider.
 
 ## Fork tests
 
-A full `forge test` reads about a thousand storage slots and accounts at a pinned block. Set `XLAYER_RPC_URL` to a dedicated
-endpoint; without it the tests use dRPC's public one, throttled in `foundry.toml`, and may still be rate-limited.
+Every fork test reads the same pinned block, but each test contract fetches its own copy, so a full `forge test` against a
+public endpoint gets rate-limited. Put one local fork in between, as CI does, and each account and slot is fetched once:
+
+```bash
+anvil --fork-url https://xlayer.drpc.org --fork-block-number 79896000 --compute-units-per-second 150 --retries 20 --silent &
+XLAYER_RPC_URL=http://127.0.0.1:8545 forge test
+```
+
+Without `XLAYER_RPC_URL` the tests use dRPC directly, throttled in `foundry.toml`.
 Deployment and verify scripts make only a few hundred calls.
