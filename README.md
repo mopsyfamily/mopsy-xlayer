@@ -232,7 +232,7 @@ forge test                                   # contracts; most suites run on a p
 cd web && npm ci && npm run lint && npm run build
 ```
 
-CI runs the contract suite, the web lint, type check, build and dependency audit, and a secret scan on every push and
+CI runs the contract suite, the web lint, type check, build and dependency audit, and a secret scan on every push to `main` and every
 pull request. Nothing in the test suites broadcasts a transaction.
 
 ## Security
