@@ -1,6 +1,6 @@
 # MOPSY web
 
-Frontend for MOPSY on X Layer (chain 196). The V2 contracts are deployed; the site is not live yet.
+Frontend for MOPSY on X Layer (chain 196). Live at [mopsy.family](https://mopsy.family) on the V2 contracts.
 Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, wagmi 3, viem 2. Wallets: browser wallets only (MetaMask, Rabby, any EIP-6963 wallet; on phones, the wallet app's built-in browser). No accounts.
 
 ## Pages
@@ -64,7 +64,7 @@ npm run e2e   # browser tests on a local X Layer fork: see e2e/README.md
 
 ## Known limits
 
-- **Discovery** reads launches from chain with no indexer. Immutable launch data is cached, and Explore pages 24 at a time. This was measured at 150 launches. Portfolio still reads one balance per launch, so add event indexing past a few thousand launches ([mopsy-indexer](https://github.com/mopsyfamily/mopsy-xlayer-indexer) indexes the same events).
+- **Discovery** reads launches from chain with no indexer. Immutable launch data is cached, and Explore pages 24 at a time. This was measured at 150 launches. Portfolio still reads one balance per launch, so add event indexing past a few thousand launches ([mopsy-xlayer-indexer](https://github.com/mopsyfamily/mopsy-xlayer-indexer) indexes the same events).
 - **Market:** WOKB is the only quote asset the factory accepts today, so every launch pairs with OKB. Create shows a read-only "Paired with" row and always sends WOKB; the app checks `isQuoteAsset(WOKB)` and the factory enforces its allow-list. A later market is enabled on chain by the owner, then added to `QUOTE_CANDIDATES` (`src/lib/chain.ts`) with a real selector in Create. 
 - **Trading:** exact-input swaps only. Pool trades default to native OKB: the router wraps on buys and unwraps on sells in the same transaction. Permit2 approvals are needed only when paying in WOKB and for sells.
 - **Tests:** every flow is covered by browser tests on a mainnet fork (see e2e/README.md).

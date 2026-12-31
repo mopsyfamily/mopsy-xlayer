@@ -9,7 +9,7 @@ import {FairLaunchFactory} from "../src/FairLaunchFactory.sol";
 import {LaunchToken} from "../src/LaunchToken.sol";
 import {XLayer} from "../src/XLayer.sol";
 
-/// Final review (PR #7 through #16): how the creator's launch buy interacts with fee routing, revenue share, holder
+/// Final review: how the creator's launch buy interacts with fee routing, revenue share, holder
 /// rewards, keeper payouts, LP custody and trading at the edges of the price range.
 contract FinalReviewForkTest is ForkBase {
     address constant WOKB = XLayer.WOKB;

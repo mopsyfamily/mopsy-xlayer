@@ -1,7 +1,9 @@
 # Deploying MOPSY on X Layer
 
-Sections A, B and D1 were done on mainnet on 2026-12-31 (records in deployments/); the rest has not. Every mainnet step needs the owner's explicit approval, and the owner enters the
-keystore password and signs the Safe transactions. No key belongs in a file, a chat or a command line.
+Done on mainnet on 2026-12-31: sections A to C except explorer source verification, D1 (TokenLocker), E (first bonding
+reference) and G (mopsy.family). Addresses, blocks and code hashes: [deployments/](../deployments/README.md). Not done: the MOPSY
+token, V3 and the keeper. Every mainnet step needs the owner's explicit approval, and the owner enters the keystore password and signs the
+Safe transactions. No key belongs in a file, a chat or a command line.
 
 X Layer: chain 196, RPC `https://rpc.xlayer.tech`, explorer https://www.oklink.com/xlayer. Uniswap v4, Permit2 and
 WOKB addresses and their code hashes are fixed in `src/XLayer.sol` and `script/DeployChecks.sol`; every script stops if the

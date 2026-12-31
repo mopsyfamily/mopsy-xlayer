@@ -1,6 +1,6 @@
 # Fees
 
-MOPSY V1 is free to launch: `FairLaunchFactory.launch` takes no payment, only network gas. Revenue comes from a
+MOPSY is free to launch: `FairLaunchFactory.launch` takes no payment, only network gas. Revenue comes from a
 fixed protocol share of every trade, inside the trading fee the creator picks.
 
 ## Two separate fees on every trade
@@ -46,7 +46,7 @@ one at 100%, or two with any split from 0 to 100%. Never three, and nothing is l
 `FairLaunchFactory.launch` refuses anything else with `BadShares`: both non-zero without summing to 100%, or a sum
 over 100%. It also refuses a recipient wallet equal to the creator wallet (`BadRecipient`). The hook checks the same
 on `register`. The creator wallet is always required, even when it is not a fee destination: it receives any holder
-part the token refuses. (In v1 it also received the pool's 1% LP fee; in v2 that fee belongs to the protocol.)
+part the token refuses.
 
 The recipient can be a wallet (`shareKind` 0) or a GitHub (1) or X (2) account named by its numeric user id
 (`shareSocialId`). An account's share is paid to the `SocialFeeVault`, credited to the account, and claimed by its

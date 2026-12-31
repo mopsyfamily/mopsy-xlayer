@@ -6,8 +6,8 @@ import {PoolId} from "@uniswap/v4-core/src/types/PoolId.sol";
 import {VestingVault} from "../src/VestingVault.sol";
 import {IERC721} from "@openzeppelin/contracts/token/ERC721/IERC721.sol";
 
-/// PR #7 + PR #8 together: launches carrying links in their calldata (PR #8) go through the whole lifecycle with
-/// streamed holder rewards (PR #7): swaps, streaming, claims, vesting release, LP fee collection, permanent lock.
+/// Links and rewards together: launches carrying links in their calldata go through the whole lifecycle with
+/// streamed holder rewards: swaps, streaming, claims, vesting release, LP fee collection, permanent lock.
 contract IntegrationLinksRewardsForkTest is ForkBase {
     function _suffix(bytes memory json) internal pure returns (bytes memory) {
         return abi.encodePacked(json, uint16(json.length), bytes5("MOPSY"), uint8(1));

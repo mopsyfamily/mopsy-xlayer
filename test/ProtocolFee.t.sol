@@ -14,7 +14,7 @@ import {LaunchToken} from "../src/LaunchToken.sol";
 import {XLayer} from "../src/XLayer.sol";
 
 /// The 0.4% protocol fee: inside the creator's tier, independent of creator settings, paid only to the immutable
-/// treasury in WOKB, and conserved alongside the creator side and the streamed holder share (PR #7).
+/// treasury in WOKB, and conserved alongside the creator side and the streamed holder share.
 contract ProtocolFeeForkTest is ForkBase {
     address constant WOKB = XLayer.WOKB;
     uint16[4] TIERS = [uint16(100), 200, 300, 500];

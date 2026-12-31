@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://mopsy.family"><img src="docs/assets/mopsy-banner.png" width="100%" alt="MOPSY: fair launches on X Layer, liquidity locked for good"></a>
+  <a href="https://mopsy.family"><img src="docs/assets/mopsy-banner.png" width="100%" alt="MOPSY on X Layer: launch a token, its liquidity locked for good"></a>
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://github.com/mopsyfamily/mopsy-xlayer/actions/workflows/test.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/mopsyfamily/mopsy-xlayer/test.yml?branch=main&style=flat-square&label=CI&labelColor=111113&color=3b3f46"></a>
-  <img alt="X Layer chain 196" src="https://img.shields.io/badge/X%20Layer-chain%20196-3b3f46?style=flat-square&labelColor=111113">
+  <a href="https://www.oklink.com/xlayer/address/0xCb578a03efE1375479D75373a4fd9637dBaBb50B"><img alt="X Layer: mainnet 196" src="https://img.shields.io/badge/X%20Layer-mainnet%20196-3b3f46?style=flat-square&labelColor=111113"></a>
   <img alt="Uniswap v4 hooks" src="https://img.shields.io/badge/Uniswap-v4%20hooks-3b3f46?style=flat-square&labelColor=111113">
   <img alt="Solidity 0.8.26" src="https://img.shields.io/badge/Solidity-0.8.26-3b3f46?style=flat-square&labelColor=111113">
 </p>
@@ -142,42 +142,73 @@ Details: [docs/REWARDS.md](docs/REWARDS.md).
 ## Social fee recipients
 
 Instead of a wallet, a creator can name a GitHub account as the fee recipient. The share builds up in
-`SocialFeeVault` until the account's owner signs in on mopsy.family and claims to a wallet of their choice.
+`SocialFeeVault` until the account's owner signs in on mopsy.family and claims to a wallet of their choice. Claims
+aren't open yet: see [Contracts on X Layer](#contracts-on-x-layer).
 The contracts also accept X accounts; X sign-in on the site isn't enabled yet.
 
 Details: [docs/V2.md](docs/V2.md).
 
 ## Contracts on X Layer
 
-V2 has been on X Layer mainnet since 2026-12-31; V3 and the website are not live yet.
+V2 has been live on X Layer mainnet (chain 196) since 2026-12-31, and [mopsy.family](https://mopsy.family) runs on it.
 
-| Contract | Address |
+| Contract | Address | Block |
+|---|---|---|
+| FairLaunchFactory | [`0xCb578a03efE1375479D75373a4fd9637dBaBb50B`](https://www.oklink.com/xlayer/address/0xCb578a03efE1375479D75373a4fd9637dBaBb50B) | 79938944 |
+| BondingCurve | [`0x761e4AE29C894BEfa367026C733e9e91B3EEcdcB`](https://www.oklink.com/xlayer/address/0x761e4AE29C894BEfa367026C733e9e91B3EEcdcB) | 79938944 |
+| FairLaunchHook | [`0x3241C0f699de31C4d1537bc9D1d2B57e1b5de0Cc`](https://www.oklink.com/xlayer/address/0x3241C0f699de31C4d1537bc9D1d2B57e1b5de0Cc) | 79938941 |
+| ProtocolLPLocker | [`0xFA58b110363fAE2fc6632c97C2d5878d97BC8d62`](https://www.oklink.com/xlayer/address/0xFA58b110363fAE2fc6632c97C2d5878d97BC8d62) | 79938944 |
+| VestingVault | [`0x47Be29D80b28D451cb6ACe3828DF4dB94e9245F6`](https://www.oklink.com/xlayer/address/0x47Be29D80b28D451cb6ACe3828DF4dB94e9245F6) | 79938944 |
+| SocialFeeVault | [`0x3A6d7F123B7170Aaf8F716d71D733c821fbA9Ef7`](https://www.oklink.com/xlayer/address/0x3A6d7F123B7170Aaf8F716d71D733c821fbA9Ef7) | 79938936 |
+| ProtocolFeeVault | [`0x814E8170dADE0C76a9D47a31EFFe47687Dc5cE6a`](https://www.oklink.com/xlayer/address/0x814E8170dADE0C76a9D47a31EFFe47687Dc5cE6a) | 79938932 |
+| TokenLocker | [`0x0553779B1A993e20b81d8B1a3360d84D305Ce41F`](https://www.oklink.com/xlayer/address/0x0553779B1A993e20b81d8B1a3360d84D305Ce41F) | 79939088 |
+
+| Role | Held by |
 |---|---|
-| FairLaunchFactory | `0xCb578a03efE1375479D75373a4fd9637dBaBb50B` |
-| FairLaunchHook | `0x3241C0f699de31C4d1537bc9D1d2B57e1b5de0Cc` |
-| ProtocolLPLocker | `0xFA58b110363fAE2fc6632c97C2d5878d97BC8d62` |
-| VestingVault | `0x47Be29D80b28D451cb6ACe3828DF4dB94e9245F6` |
-| ProtocolFeeVault | `0x814E8170dADE0C76a9D47a31EFFe47687Dc5cE6a` |
-| SocialFeeVault | `0x3A6d7F123B7170Aaf8F716d71D733c821fbA9Ef7` |
-| TokenLocker | `0x0553779B1A993e20b81d8B1a3360d84D305Ce41F` |
+| Owner | Safe multisig [`0x0DD67ED8b8587354B84062f7FeE2280605c0630B`](https://www.oklink.com/xlayer/address/0x0DD67ED8b8587354B84062f7FeE2280605c0630B) |
+| Treasury and guardian | Safe multisig [`0xa7Efe2A8CFB9302c8eC7c01F62E44B47e12a7CEc`](https://www.oklink.com/xlayer/address/0xa7Efe2A8CFB9302c8eC7c01F62E44B47e12a7CEc) |
+| LP fee recipient | Safe multisig [`0x5E7612eCc24Aca2eefB032A30Ed99dead653Dfcd`](https://www.oklink.com/xlayer/address/0x5E7612eCc24Aca2eefB032A30Ed99dead653Dfcd) |
+
+**Not live yet:**
+
+- **MOPSY token.** None exists on X Layer yet. Its address will be published in these repositories and on mopsy.family first; treat any other token using the name as unofficial.
+- **MOPSY pairs (V3).** Built and tested on forks, not deployed. See [docs/V3-BLUEPRINT.md](docs/V3-BLUEPRINT.md).
+- **Social fee claims.** Fees owed to GitHub accounts already accrue in `SocialFeeVault`. Claiming opens once the
+  attester that signs claims has been replaced, a change the contract delays by 48 hours.
+- **Source verification** on the block explorer. Until then, compare code hashes: `script/Verify.s.sol` does.
 
 Addresses, roles and code hashes are recorded in [`deployments/`](deployments), and `script/Verify.s.sol` checks a live
 deployment's bytecode, wiring and ownership without sending anything. The runbook is
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-MOPSY builds on Uniswap v4 as deployed on X Layer: PoolManager `0x360E68faCcca8cA495c1B759Fd9EEe466db9FB32`,
-PositionManager `0xcF1EAFC6928dC385A342E7C6491d371d2871458b`, Permit2 `0x000000000022D473030F116dDEE9F6B43aC78BA3`.
-The quote asset is WOKB, `0xe538905cf8410324e03A5A23C1c177a474D59b2b`.
+MOPSY builds on Uniswap v4 as deployed on X Layer: PoolManager [`0x360E68faCcca8cA495c1B759Fd9EEe466db9FB32`](https://www.oklink.com/xlayer/address/0x360E68faCcca8cA495c1B759Fd9EEe466db9FB32),
+PositionManager [`0xcF1EAFC6928dC385A342E7C6491d371d2871458b`](https://www.oklink.com/xlayer/address/0xcF1EAFC6928dC385A342E7C6491d371d2871458b),
+Permit2 [`0x000000000022D473030F116dDEE9F6B43aC78BA3`](https://www.oklink.com/xlayer/address/0x000000000022D473030F116dDEE9F6B43aC78BA3). The quote asset is WOKB,
+[`0xe538905cf8410324e03A5A23C1c177a474D59b2b`](https://www.oklink.com/xlayer/address/0xe538905cf8410324e03A5A23C1c177a474D59b2b).
 
 ## Ecosystem
+
+```mermaid
+flowchart LR
+    X[(X Layer<br/>MOPSY contracts)]
+    X -->|events| I[mopsy-xlayer-indexer]
+    X <-->|reads and transactions| S[mopsy-xlayer-sdk]
+    M[mopsy-xlayer<br/>contracts, app, keeper] -->|deploys| X
+    M -->|ABIs, addresses| N[mopsy-xlayer-integrations]
+    M -->|ABIs, curve math| S
+    N --> T[Trackers, bots, wallets]
+    S --> T
+    I --> T
+    D[mopsy-xlayer-docs] -.->|figures checked against| X
+```
 
 | Repository | |
 |---|---|
 | **mopsy-xlayer** | This repository: the contracts, the web app and the keeper |
-| [mopsy-docs](https://github.com/mopsyfamily/mopsy-xlayer-docs) | Documentation for creators, traders and developers |
-| [mopsy-sdk](https://github.com/mopsyfamily/mopsy-xlayer-sdk) | TypeScript SDK on viem: discovery, launches, quotes, transactions, bonding progress and token locks |
-| [mopsy-indexer](https://github.com/mopsyfamily/mopsy-xlayer-indexer) | Event indexer: launches, trades, graduations, locks and releases in SQLite, with a JSON API |
-| [mopsy-integrations](https://github.com/mopsyfamily/mopsy-xlayer-integrations) | ABIs, addresses and event topics, with guides for trackers, aggregators, bots and wallets |
+| [mopsy-xlayer-docs](https://github.com/mopsyfamily/mopsy-xlayer-docs) | Documentation for creators, traders and developers |
+| [mopsy-xlayer-sdk](https://github.com/mopsyfamily/mopsy-xlayer-sdk) | TypeScript SDK on viem: discovery, launches, quotes, transactions, bonding progress and token locks |
+| [mopsy-xlayer-indexer](https://github.com/mopsyfamily/mopsy-xlayer-indexer) | Event indexer: launches, trades, graduations, locks and releases in SQLite, with a JSON API |
+| [mopsy-xlayer-integrations](https://github.com/mopsyfamily/mopsy-xlayer-integrations) | ABIs, addresses and event topics, with guides for trackers, aggregators, bots and wallets |
 
 ## Repository
 

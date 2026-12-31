@@ -37,7 +37,7 @@ contract ClaimThief is IUnlockCallback {
     }
 }
 
-/// Adversarial review of PR #12: who can move the protocol's money, whether donations or nested calls break the
+/// Adversarial review of the protocol fee: who can move the protocol's money, whether donations or nested calls break the
 /// accounting, and what a sweep does to the next trader's gas.
 contract ProtocolFeeAdversarialTest is ForkBase {
     address constant WOKB = XLayer.WOKB;
