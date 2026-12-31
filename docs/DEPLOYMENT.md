@@ -29,7 +29,7 @@ Don't reuse a key, Safe salt or service secret from a deployment on another chai
 2. **Dry run** (sends nothing, writes `deployments/196.plan.json`):
 
    ```powershell
-   $env:OWNER="<safe>"; $env:TREASURY="<safe>"; $env:LP_RECIPIENT="<safe>"; $env:LP_COLLECTOR="<address>"; $env:ATTESTER="<address>"
+   $env:OWNER="<safe>"; $env:TREASURY="<safe>"; $env:LP_RECIPIENT="<safe>"; $env:LP_COLLECTOR="<address>"; $env:ATTESTER="<address>"; $env:GUARDIAN="<treasury safe>"
    ```
 
    ```powershell
