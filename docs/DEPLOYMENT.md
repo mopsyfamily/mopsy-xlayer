@@ -56,7 +56,8 @@ $env:FACTORY="<factory>"; $env:PLAN="deployments/196.plan.json"; $env:WRITE_RECO
 ```
 
 Commit `deployments/196.json`. Verify the sources on the explorer with `forge verify-contract` (solc 0.8.26, via-IR,
-200 runs, Cancun).
+200 runs, Cancun): `--verifier sourcify`, then `--verifier oklink --verifier-url
+https://www.oklink.com/api/v5/explorer/contract/verify-source-code-plugin/XLAYER`. Neither needs an API key.
 
 ## D. TokenLocker, MOPSY, V3
 
