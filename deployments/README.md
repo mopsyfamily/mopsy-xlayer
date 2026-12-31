@@ -6,4 +6,4 @@
 
 - `196-token-locker.json`, `196-v3.json`: the same for the TokenLocker and V3, written by `script/VerifyTokenLocker.s.sol` and `script/VerifyV3.s.sol`. Commit them.
 
-V2 was deployed on 2026-12-31, blocks 79938932 to 79938944. The TokenLocker and V3 are not deployed yet. See [docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md).
+V2 was deployed on 2026-12-31, blocks 79938932 to 79938944. The TokenLocker followed the same day, block 79939088. V3 is not deployed yet. See [docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md).

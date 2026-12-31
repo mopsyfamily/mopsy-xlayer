@@ -1,0 +1,9 @@
+{
+  "chainId": 196,
+  "deployBlock": 79939088,
+  "implementation": "0x52E181b71031eAdB6EB94B0c715b5106Ef4df6F8",
+  "implementationCodehash": "0x945a54de7efc3f0e47b4a2e8f55d1a7c468c952bf1f0046b12a1ded52235eaf8",
+  "tokenLocker": "0x0553779B1A993e20b81d8B1a3360d84D305Ce41F",
+  "tokenLockerCodehash": "0x72deb14b09d9de5b2c05cfecc784195b7d4c4918d33445c4131275342f692bd6",
+  "verifiedAtBlock": 79939104
+}

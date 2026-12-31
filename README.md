@@ -149,7 +149,7 @@ Details: [docs/V2.md](docs/V2.md).
 
 ## Contracts on X Layer
 
-V2 has been on X Layer mainnet since 2026-12-31; the TokenLocker, V3 and the website are not live yet.
+V2 has been on X Layer mainnet since 2026-12-31; V3 and the website are not live yet.
 
 | Contract | Address |
 |---|---|
@@ -159,8 +159,9 @@ V2 has been on X Layer mainnet since 2026-12-31; the TokenLocker, V3 and the web
 | VestingVault | `0x47Be29D80b28D451cb6ACe3828DF4dB94e9245F6` |
 | ProtocolFeeVault | `0x814E8170dADE0C76a9D47a31EFFe47687Dc5cE6a` |
 | SocialFeeVault | `0x3A6d7F123B7170Aaf8F716d71D733c821fbA9Ef7` |
+| TokenLocker | `0x0553779B1A993e20b81d8B1a3360d84D305Ce41F` |
 
-Addresses, roles and code hashes are recorded in [`deployments/196.json`](deployments/196.json), and `script/Verify.s.sol` checks a live
+Addresses, roles and code hashes are recorded in [`deployments/`](deployments), and `script/Verify.s.sol` checks a live
 deployment's bytecode, wiring and ownership without sending anything. The runbook is
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 

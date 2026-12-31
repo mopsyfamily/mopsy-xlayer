@@ -1,6 +1,6 @@
 # Deploying MOPSY on X Layer
 
-Sections A and B were done on mainnet on 2026-12-31 (deployments/196.json); nothing after them has. Every mainnet step needs the owner's explicit approval, and the owner enters the
+Sections A, B and D1 were done on mainnet on 2026-12-31 (records in deployments/); the rest has not. Every mainnet step needs the owner's explicit approval, and the owner enters the
 keystore password and signs the Safe transactions. No key belongs in a file, a chat or a command line.
 
 X Layer: chain 196, RPC `https://rpc.xlayer.tech`, explorer https://www.oklink.com/xlayer. Uniswap v4, Permit2 and

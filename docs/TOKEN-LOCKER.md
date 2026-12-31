@@ -1,6 +1,6 @@
 # TokenLocker: security review and deployment plan
 
-**Status: not deployed on X Layer yet.** `ops/rehearse-mainnet.sh` deploys and verifies it on a fork.
+**Status: deployed on X Layer on 2026-12-31** at `0x0553779B1A993e20b81d8B1a3360d84D305Ce41F`, block 79939088. `ops/rehearse-mainnet.sh` deploys and verifies it on a fork.
 
 `src/TokenLocker.sol` holds two contracts:
 - **TokenLocker:** creates locks and indexes them.
